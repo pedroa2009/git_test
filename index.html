@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Parceria Pecuária | Investimento & Manejo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Palette: Brilliant Fields
+         Primary: Emerald Green (#10B981)
+         Secondary: Deep Blue (#1E3A8A)
+         Accent: Amber (#F59E0B)
+         Background: Neutral Gray (#F3F4F6)
+    -->
+    
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #F3F4F6;
+            color: #1F2937;
+        }
+        
+        /* Chart Container Rules - applied to every canvas wrapper */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px; /* Mobile base */
+            max-height: 420px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+
+        /* Utility for flow charts without SVG */
+        .flow-card {
+            border-left: 5px solid #10B981;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .flow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.35);
+        }
+        .arrow-down {
+            width: 0; 
+            height: 0; 
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 15px solid #9CA3AF;
+            margin: 10px auto;
+        }
+        .arrow-right {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .arrow-down { display: none; }
+            .arrow-right {
+                display: block;
+                width: 0; 
+                height: 0; 
+                border-top: 10px solid transparent;
+                border-bottom: 10px solid transparent;
+                border-left: 15px solid #9CA3AF;
+                margin: auto 15px;
+            }
+        }
+
+        /* Modal Transitions */
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        body.modal-active {
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Intro -->
+    <header class="bg-gradient-to-r from-emerald-600 to-blue-900 text-white py-12 px-4 shadow-lg">
+        <div class="max-w-5xl mx-auto text-center space-y-6">
+            <div>
+                <p class="uppercase text-sm tracking-[0.3em] text-emerald-100">Modelo comprovado</p>
+                <h1 class="text-4xl md:text-5xl font-bold">Parceria Pecuária Inteligente</h1>
+                <p class="text-xl md:text-2xl font-light opacity-90">Proposta de Modelo "Boi de Meia" para Engorda e Recria</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                <div class="bg-white/10 rounded-lg p-4 border border-white/20 backdrop-blur">
+                    <p class="text-sm uppercase tracking-wide text-emerald-100">Confiança</p>
+                    <p class="text-2xl font-bold">Lucro 50/50</p>
+                    <p class="text-sm text-emerald-50">Partilha transparente com capital protegido.</p>
+                </div>
+                <div class="bg-white/10 rounded-lg p-4 border border-white/20 backdrop-blur">
+                    <p class="text-sm uppercase tracking-wide text-emerald-100">Governança</p>
+                    <p class="text-2xl font-bold">Regras claras</p>
+                    <p class="text-sm text-emerald-50">Responsabilidades e riscos definidos.</p>
+                </div>
+                <div class="bg-white/10 rounded-lg p-4 border border-white/20 backdrop-blur">
+                    <p class="text-sm uppercase tracking-wide text-emerald-100">Liquidez</p>
+                    <p class="text-2xl font-bold">Saída em 12m</p>
+                    <p class="text-sm text-emerald-50">Ciclo previsto com projeção de ganho.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- Section 1: Introduction -->
+        <section>
+            <div class="bg-white rounded-xl shadow-md p-8 border-t-4 border-emerald-500">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">O Conceito: Seu Trabalho, Meu Capital</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    A prática que você imaginou é amplamente utilizada no agronegócio brasileiro e conhecida legalmente como <strong>Contrato de Parceria Pecuária</strong>. Popularmente, dependendo da região, pode ser chamada de "Boi de Meia" ou "Gado à Partilha".
+                </p>
+                <p class="text-gray-600 leading-relaxed">
+                    A premissa é simples: unimos a capacidade produtiva da sua terra e sua expertise (Felipe) com o meu aporte de capital para compra do gado (Investidor). Ao final, o lucro líquido é dividido de forma justa, mitigando riscos para ambos os lados.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: How it Works (Process Flow) -->
+        <section>
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-blue-900">Como Funciona o Ciclo</h2>
+                <p class="text-gray-500">Do investimento à venda</p>
+            </div>
+
+            <!-- HTML/CSS Flowchart (NO SVG) -->
+            <div class="flex flex-col md:flex-row justify-center items-stretch md:items-center space-y-4 md:space-y-0">
+                
+                <!-- Step 1 -->
+                <div class="flow-card bg-white p-6 rounded-lg shadow-sm flex-1 text-center">
+                    <div class="text-4xl mb-2">💰</div>
+                    <h3 class="font-bold text-lg text-emerald-700">1. Aporte</h3>
+                    <p class="text-sm text-gray-500">Eu compro as cabeças de gado (Engorda ou Cria).</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="arrow-down"></div>
+                <div class="arrow-right"></div>
+
+                <!-- Step 2 -->
+                <div class="flow-card bg-white p-6 rounded-lg shadow-sm flex-1 text-center">
+                    <div class="text-4xl mb-2">🚜</div>
+                    <h3 class="font-bold text-lg text-emerald-700">2. Manejo</h3>
+                    <p class="text-sm text-gray-500">Você cede o pasto e cuida da engorda/saúde.</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="arrow-down"></div>
+                <div class="arrow-right"></div>
+
+                <!-- Step 3 -->
+                <div class="flow-card bg-white p-6 rounded-lg shadow-sm flex-1 text-center">
+                    <div class="text-4xl mb-2">⚖️</div>
+                    <h3 class="font-bold text-lg text-emerald-700">3. Pesagem Final</h3>
+                    <p class="text-sm text-gray-500">Apuração do ganho de peso total (Arrobas produzidas).</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="arrow-down"></div>
+                <div class="arrow-right"></div>
+
+                <!-- Step 4 -->
+                <div class="flow-card bg-white p-6 rounded-lg shadow-sm flex-1 text-center">
+                    <div class="text-4xl mb-2">🤝</div>
+                    <h3 class="font-bold text-lg text-emerald-700">4. Partilha</h3>
+                    <p class="text-sm text-gray-500">Retiro o capital inicial, dividimos o lucro.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Responsibilities & Allocation -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Comparison Table -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-blue-900 mb-6 border-b pb-2">Divisão de Responsabilidades</h3>
+                <p class="text-sm text-gray-600 mb-4">Para que a parceria seja transparente, definimos claramente quem paga o quê.</p>
+                
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-3 bg-emerald-50 rounded">
+                        <span class="font-bold text-emerald-800">Investidor (Eu)</span>
+                        <div class="text-right text-sm text-emerald-900">
+                            <div>✅ Compra dos Animais</div>
+                            <div>✅ Frete de Entrada</div>
+                            <div>✅ Capital de Giro (Opcional)</div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center p-3 bg-blue-50 rounded">
+                        <span class="font-bold text-blue-800">Parceiro (Felipe)</span>
+                        <div class="text-right text-sm text-blue-900">
+                            <div>✅ Pastagem / Cocho</div>
+                            <div>✅ Mão de Obra</div>
+                            <div>✅ Vacinas & Sal Mineral</div>
+                            <div>✅ Gestão do Rebanho</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization: Allocation -->
+            <div class="bg-white rounded-xl shadow-md p-6 flex flex-col justify-center">
+                <h3 class="text-xl font-bold text-blue-900 mb-2">Modelo de Partilha Proposto</h3>
+                <p class="text-sm text-gray-500 mb-4">Exemplo clássico de divisão sobre o lucro líquido (Arrobas produzidas).</p>
+                
+                <div class="chart-container">
+                    <canvas id="shareChart"></canvas>
+                </div>
+                <p class="text-xs text-center text-gray-400 mt-2">Baseado no modelo "Boi de Meia" (50/50)</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Growth Projection -->
+        <section>
+            <div class="bg-white rounded-xl shadow-md p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Projeção de Evolução Patrimonial</h2>
+                <p class="text-gray-600 mb-6">
+                    Esta projeção estima o ganho de peso animal (transformação de capim em carne) ao longo de um ciclo de 12 meses. O gráfico demonstra como o "ativo" biológico se valoriza sob seus cuidados.
+                </p>
+
+                <div class="chart-container" style="max-width: 800px;">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Financial Simulation -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-1 bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-xl shadow-lg p-6">
+                <h3 class="text-2xl font-bold mb-4">Por que a Parceria?</h3>
+                <ul class="space-y-4 text-blue-100">
+                    <li class="flex items-start">
+                        <span class="text-amber-400 mr-2">★</span>
+                        <span><strong>Para Mim:</strong> Acesso ao agronegócio sem ter terra própria.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-amber-400 mr-2">★</span>
+                        <span><strong>Para Você:</strong> Ocupação otimizada da pastagem sem descapitalizar para comprar gado.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-amber-400 mr-2">★</span>
+                        <span><strong>Sinergia:</strong> Escalamos a produção dividindo o risco financeiro e operacional.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Comparativo de Retorno Estimado</h3>
+                <p class="text-gray-500 text-sm mb-4">Simulação hipotética comparando Capital Parado vs. Parceria Pecuária (Engorda a Pasto).</p>
+                
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <footer class="text-center py-12">
+            <h2 class="text-3xl font-bold text-emerald-800 mb-4">Vamos conversar?</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+                Essa estrutura formaliza nossa amizade em um negócio profissional. Se os números fizerem sentido para você, podemos redigir um contrato simples estipulando prazos, índices de zootecnia e garantias.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="openContractBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">
+                    Ver Minuta do Contrato
+                </button>
+                <button id="downloadBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">
+                    Baixar Minuta (TXT)
+                </button>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- CONTRACT MODAL -->
+    <div id="contractModal" class="modal fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Background backdrop -->
+        <div class="modal-overlay fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Centering spacer -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal panel -->
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-xl leading-6 font-bold text-blue-900 mb-4" id="modal-title">
+                                Minuta: Contrato Particular de Parceria Pecuária
+                            </h3>
+                            <div id="contractContent" class="mt-2 text-sm text-gray-700 text-justify overflow-y-auto h-96 p-4 bg-gray-50 border border-gray-200 rounded font-serif leading-relaxed">
+                                <p class="mb-4 font-bold text-center">INSTRUMENTO PARTICULAR DE PARCERIA PECUÁRIA (BOI DE MEIA)</p>
+                                
+                                <p class="mb-4"><strong>DAS PARTES:</strong></p>
+                                <p class="mb-4">
+                                    <strong>PARCEIRO PROPRIETÁRIO (INVESTIDOR):</strong> [Seu Nome Completo], [Nacionalidade], [Estado Civil], [Profissão], inscrito no CPF sob nº [XXX.XXX.XXX-XX], residente em [Seu Endereço].<br>
+                                    <strong>PARCEIRO TRATADOR (CRIADOR):</strong> Felipe [Sobrenome], [Nacionalidade], [Estado Civil], produtor rural, inscrito no CPF sob nº [XXX.XXX.XXX-XX], proprietário da Fazenda [Nome da Fazenda], situada em [Cidade/UF].
+                                </p>
+
+                                <p class="mb-4"><strong>CLÁUSULA PRIMEIRA - DO OBJETO</strong><br>
+                                O presente contrato tem como objeto a parceria pecuária para <strong>ENGORDA E RECRIA</strong> de gado bovino. O PARCEIRO PROPRIETÁRIO entrega, neste ato, [XX] cabeças de gado (machos/fêmeas), raça [Nelore/Cruzado], com peso médio inicial de [XX] arrobas, totalizando [Total] arrobas vivas, avaliadas em R$ [Valor Total Inicial].</p>
+
+                                <p class="mb-4"><strong>CLÁUSULA SEGUNDA - DA VIGÊNCIA</strong><br>
+                                O prazo da parceria será de <strong>12 (doze) meses</strong>, iniciando-se em [Data Inicial] e terminando em [Data Final], podendo ser prorrogado mediante acordo escrito.</p>
+
+                                <p class="mb-4"><strong>CLÁUSULA TERCEIRA - DAS RESPONSABILIDADES</strong><br>
+                                <strong>3.1. Ao PARCEIRO PROPRIETÁRIO (INVESTIDOR) cabe:</strong><br>
+                                a) O custeio integral da aquisição dos animais;<br>
+                                b) O custeio do transporte (frete) de entrada dos animais até a fazenda;<br>
+                                c) Acompanhar, sempre que desejar, o estado e manejo dos animais.</p>
+
+                                <p class="mb-4"><strong>3.2. Ao PARCEIRO TRATADOR (FELIPE) cabe:</strong><br>
+                                a) Ceder a pastagem adequada, água potável, cochos e infraestrutura;<br>
+                                b) Fornecer a mão de obra necessária para o manejo diário;<br>
+                                c) Custear e aplicar vacinas obrigatórias, vermífugos e sal mineral;<br>
+                                d) Zelar pela integridade física e sanitária do rebanho como se fosse seu.</p>
+
+                                <p class="mb-4"><strong>CLÁUSULA QUARTA - DA PARTILHA E LUCROS</strong><br>
+                                Ao final do contrato, os animais serão pesados e vendidos. Do valor apurado na venda:<br>
+                                <strong>I.</strong> Será descontado e devolvido ao PARCEIRO PROPRIETÁRIO o valor do capital inicial investido (ou o peso inicial em arrobas);<br>
+                                <strong>II.</strong> O excedente (lucro líquido/ganho de peso) será dividido na proporção de:<br>
+                                - <strong>50% (cinquenta por cento)</strong> para o PARCEIRO PROPRIETÁRIO;<br>
+                                - <strong>50% (cinquenta por cento)</strong> para o PARCEIRO TRATADOR.</p>
+
+                                <p class="mb-4"><strong>CLÁUSULA QUINTA - DA MORTALIDADE E PERDAS</strong><br>
+                                Fica convencionado um índice de tolerância de mortalidade acidental de até <strong>2% (dois por cento)</strong> do rebanho, cujo prejuízo será absorvido pelo negócio (descontado do lucro bruto antes da partilha). Mortes acima desse índice, comprovadamente por negligência de manejo, serão de responsabilidade exclusiva do PARCEIRO TRATADOR.</p>
+
+                                <p class="mb-4"><strong>CLÁUSULA SEXTA - DO FORO</strong><br>
+                                As partes elegem o foro da Comarca de [Cidade da Fazenda] para dirimir quaisquer dúvidas oriundas deste contrato.</p>
+
+                                <p class="mt-8 text-center">
+                                    [Cidade/UF], [Dia] de [Mês] de [Ano].<br><br><br>
+                                    ______________________________<br>
+                                    <strong>PARCEIRO PROPRIETÁRIO</strong><br><br>
+                                    ______________________________<br>
+                                    <strong>PARCEIRO TRATADOR</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button id="closeModalBtn" type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- HELPER: Label Wrapping Function ---
+        function wrapLabels(label) {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + " " + words[i]).length < 16) {
+                        currentLine += " " + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            }
+            return label;
+        }
+
+        // --- COMMON CONFIG: Tooltip Callback ---
+        const commonTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Profit Share (Doughnut) ---
+        const ctxShare = document.getElementById('shareChart').getContext('2d');
+        new Chart(ctxShare, {
+            type: 'doughnut',
+            data: {
+                labels: [wrapLabels('Investidor (Capital)'), wrapLabels('Parceiro (Manejo/Terra)')],
+                datasets: [{
+                    data: [50, 50],
+                    backgroundColor: ['#10B981', '#3B82F6'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: commonTooltip,
+                    title: { display: true, text: 'Distribuição do Lucro Líquido' }
+                }
+            }
+        });
+
+        // --- CHART 2: Growth Projection (Line/Area) ---
+        const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+        new Chart(ctxGrowth, {
+            type: 'line',
+            data: {
+                labels: ['Mês 1', 'Mês 3', 'Mês 6', 'Mês 9', 'Mês 12'],
+                datasets: [{
+                    label: 'Peso Médio Estimado (@)',
+                    data: [6, 8.5, 12, 15, 18],
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Valor de Mercado (Simulação R$)',
+                    data: [1500, 2125, 3000, 3750, 4500],
+                    borderColor: '#F59E0B',
+                    borderDash: [5, 5],
+                    fill: false,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: { title: { display: true, text: 'Peso em Arrobas (@)' }, beginAtZero: true },
+                    y1: { position: 'right', title: { display: true, text: 'Valor (R$)' }, grid: { drawOnChartArea: false } }
+                },
+                plugins: { tooltip: commonTooltip }
+            }
+        });
+
+        // --- CHART 3: ROI Comparison (Bar) ---
+        const ctxComp = document.getElementById('comparisonChart').getContext('2d');
+        new Chart(ctxComp, {
+            type: 'bar',
+            data: {
+                labels: [wrapLabels('Renda Fixa (CDI)'), wrapLabels('Parceria Pecuária (Conservadora)'), wrapLabels('Parceria Pecuária (Otimista)')],
+                datasets: [{
+                    label: 'Retorno Anual Estimado (%)',
+                    data: [11.5, 25.0, 42.0],
+                    backgroundColor: ['#9CA3AF', '#3B82F6', '#10B981'],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltip,
+                    title: { display: true, text: 'Potencial de Lucratividade (%)' }
+                },
+                scales: { x: { beginAtZero: true, max: 50 } }
+            }
+        });
+
+        // --- MODAL LOGIC ---
+        const modal = document.getElementById('contractModal');
+        const openBtn = document.getElementById('openContractBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const overlay = modal.querySelector('.modal-overlay');
+        const contractContent = document.getElementById('contractContent');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-active');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('modal-active');
+        }
+
+        function downloadContract() {
+            const contractTitle = document.getElementById('modal-title').innerText.trim();
+            const content = contractContent.innerText.trim();
+            const timestamp = new Date().toISOString().slice(0, 10);
+            const header = `${contractTitle}\nData de geração: ${timestamp}\n\n`;
+            const blob = new Blob([header + content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `contrato-parceria-${timestamp}.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        overlay.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (event) => {
+            if (!modal.classList.contains('hidden') && event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            // Open modal to review terms before download
+            if (modal.classList.contains('hidden')) {
+                openModal();
+            }
+            downloadContract();
+        });
+
+    </script>
+</body>
+</html>
